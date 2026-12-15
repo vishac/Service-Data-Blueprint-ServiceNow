@@ -1,0 +1,15 @@
+{
+    "scope": "x_1900530_ci_compa",
+    "scopeId": "8fe9b2db53055f944249f301a0490ea3",
+    "name": "CI Compass",
+    "tsconfigPath": "./tsconfig.json",
+    "fluentDir": "src/fluent",
+    "clientDir": "src/client",
+    "serverModulesDir": "src/modules",
+    "accessControls": {
+        "runtimeAccessTracking": "none",
+        "userRole": "9d5a765f53055f944249f301a0490e1c"
+    },
+    "menu": "095a765f53055f944249f301a0490e13",
+    "ideCreated": "FORM"
+}

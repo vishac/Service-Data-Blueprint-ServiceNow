@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="bright">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CI Compass · CMDB & CSDM readiness</title>
+    <meta name="description" content="CI Compass: CMDB and CSDM 5 readiness platform with TOTP 2FA, RBAC, SDLC delivery, topology visualizer and PostgreSQL export." />
+    <meta property="og:title" content="CI Compass · CMDB & CSDM readiness" />
+    <meta property="og:description" content="CI Compass: CMDB and CSDM 5 readiness platform with TOTP 2FA, RBAC, SDLC delivery, topology visualizer and PostgreSQL export." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('app-theme') || 'bright';
+          var isDark = pref === 'dark';
+          var resolved = isDark ? 'dark' : 'bright';
+          document.documentElement.setAttribute('data-theme', resolved);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'bright');
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased overflow-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

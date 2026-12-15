@@ -1,0 +1,8 @@
+{
+  "name": "Remix CSDM 5.0 \u0026 CMDB 3D Infrastructure Visualizer",
+  "description": "Enterprise CSDM 5.0 \u0026 CMDB visualizer with dual infrastructure topology, resource allocation treemap, SPOF vulnerability analysis, and IRE governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

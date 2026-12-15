@@ -1,0 +1,117 @@
+import { UserRole, UserSession } from '../types/csdm';
+
+export const USER_ROLES: Record<UserRole, UserSession> = {
+  enterprise_architect: {
+    role: 'enterprise_architect',
+    name: 'Enterprise Architect',
+    email: '',
+    avatar: 'EA',
+    permissions: {
+      canTriggerChaos: true,
+      canEditCIs: true,
+      canExportReports: true,
+      canManageArchitecture: true,
+      canAcknowledgeIncidents: true,
+    },
+  },
+  sre_operations: {
+    role: 'sre_operations',
+    name: 'SRE & Operations Lead',
+    email: '',
+    avatar: 'SR',
+    permissions: {
+      canTriggerChaos: true,
+      canEditCIs: true,
+      canExportReports: true,
+      canManageArchitecture: false,
+      canAcknowledgeIncidents: true,
+    },
+  },
+  service_owner: {
+    role: 'service_owner',
+    name: 'Service Owner',
+    email: '',
+    avatar: 'SO',
+    permissions: {
+      canTriggerChaos: false,
+      canEditCIs: false,
+      canExportReports: true,
+      canManageArchitecture: false,
+      canAcknowledgeIncidents: false,
+    },
+  },
+  compliance_auditor: {
+    role: 'compliance_auditor',
+    name: 'Compliance Auditor',
+    email: '',
+    avatar: 'CA',
+    permissions: {
+      canTriggerChaos: false,
+      canEditCIs: false,
+      canExportReports: true,
+      canManageArchitecture: false,
+      canAcknowledgeIncidents: false,
+    },
+  },
+  viewer: {
+    role: 'viewer',
+    name: 'Read-Only Viewer',
+    email: '',
+    avatar: 'RV',
+    permissions: {
+      canTriggerChaos: false,
+      canEditCIs: false,
+      canExportReports: false,
+      canManageArchitecture: false,
+      canAcknowledgeIncidents: false,
+    },
+  },
+};
+
+export const CSDM_DOMAINS_INFO = [
+  {
+    id: 'sell_consume',
+    name: 'Sell / Consume',
+    tier: 1,
+    color: '#06b6d4',
+    hex: 0x06b6d4,
+    description: 'Customer & business-facing services, portfolios, offerings and subscribed commitments.',
+    ciTypes: ['Business Service', 'Business Service Offering', 'Service Portfolio'],
+  },
+  {
+    id: 'design',
+    name: 'Design',
+    tier: 2,
+    color: '#0d9488',
+    hex: 0x0d9488,
+    description: 'Conceptual & logical architecture, business applications and information data assets.',
+    ciTypes: ['Business Application', 'Information Object', 'Application Model'],
+  },
+  {
+    id: 'manage_technical_services',
+    name: 'Manage Technical Services',
+    tier: 3,
+    color: '#3b82f6',
+    hex: 0x3b82f6,
+    description: 'Logical service instances, deployed application services (Prod/Dev/DR) and dynamic CI groups.',
+    ciTypes: ['Technical Service', 'Application Service', 'Dynamic CI Group'],
+  },
+  {
+    id: 'operate',
+    name: 'Operate',
+    tier: 4,
+    color: '#10b981',
+    hex: 0x10b981,
+    description: 'Discovered infrastructure CIs (servers, databases, clusters, load balancers, network devices).',
+    ciTypes: ['Server', 'Database', 'Cluster', 'Load Balancer', 'Storage'],
+  },
+  {
+    id: 'foundation',
+    name: 'Foundation',
+    tier: 5,
+    color: '#f59e0b',
+    hex: 0xf59e0b,
+    description: 'Organizational bedrock: datacenters, cloud regions, companies, locations and support teams.',
+    ciTypes: ['Cloud Region', 'Datacenter', 'Support Team', 'Location'],
+  },
+];

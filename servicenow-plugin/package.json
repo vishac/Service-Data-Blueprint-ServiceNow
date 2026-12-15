@@ -1,0 +1,23 @@
+{
+  "name": "ci-compass-servicenow-plugin",
+  "version": "1.0.0",
+  "description": "Native ServiceNow Fluent scoped application for CI Compass Service Data Blueprint, exact CMDB audits and defensible ROI",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "now-sdk build",
+    "deploy": "now-sdk install",
+    "transform": "now-sdk transform",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@servicenow/sdk": "^4.0.0",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.1",
+    "typescript": "^5.8.2"
+  }
+}

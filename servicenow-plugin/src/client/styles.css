@@ -1,0 +1,75 @@
+/* Inherits user-profile colors and typography directly from ServiceNow Horizon/Polaris tokens */
+:root {
+  --cic-font-sans: var(--now-font-family, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  --cic-bg-canvas: var(--now-color--background-primary, Canvas);
+  --cic-bg-surface: var(--now-color--surface-primary, Canvas);
+  --cic-bg-subtle: var(--now-color--background-secondary, ButtonFace);
+  --cic-text-primary: var(--now-color--text-primary, CanvasText);
+  --cic-text-secondary: var(--now-color--text-secondary, GrayText);
+  --cic-border: var(--now-color--border-secondary, rgb(128 128 128 / 0.25));
+  --cic-accent: var(--now-color_brand--primary, AccentColor);
+  --cic-accent-text: var(--now-color_brand--contrast, AccentColorText);
+}
+
+body {
+  margin: 0;
+  font-family: var(--cic-font-sans);
+  background: var(--cic-bg-canvas);
+  color: var(--cic-text-primary);
+}
+
+.cic-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cic-card {
+  background: var(--cic-bg-surface);
+  border: 1px solid var(--cic-border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.cic-btn {
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--cic-border);
+  background: var(--cic-bg-surface);
+  color: var(--cic-text-primary);
+  font-family: inherit;
+}
+
+.cic-btn-primary {
+  background: var(--cic-accent);
+  color: var(--cic-accent-text);
+  border-color: var(--cic-accent);
+}
+
+.cic-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.cic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cic-table th,
+.cic-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cic-border);
+}
+
+.cic-table th {
+  font-weight: 600;
+  color: var(--cic-text-secondary);
+}

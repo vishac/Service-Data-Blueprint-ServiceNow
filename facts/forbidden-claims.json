@@ -1,0 +1,17 @@
+[
+  {
+    "pattern": "zero[- ]hallucination",
+    "reason": "Unsupported guarantee: the evaluator is an LLM call (audit D5)",
+    "source": "docs/audit/FACT-AUDIT-2026-12-05.md"
+  },
+  {
+    "pattern": "38% longer P1 MTTR",
+    "reason": "Invented statistic with no source (audit D1)",
+    "source": "docs/audit/FACT-AUDIT-2026-12-05.md"
+  },
+  {
+    "pattern": "Verified software bill of materials",
+    "reason": "Records are generated sample data, not verified (audit D10)",
+    "source": "docs/audit/FACT-AUDIT-2026-12-05.md"
+  }
+]

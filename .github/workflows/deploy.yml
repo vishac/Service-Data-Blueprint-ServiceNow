@@ -1,0 +1,226 @@
+name: Deploy (manual)
+
+# Manual only. Never triggered by push. Builds and re-runs every CI gate first.
+# Two GitHub environments, `staging` and `production`, each with its own variables and its own
+# App Service. `production` should have "Required reviewers" set in Settings -> Environments.
+# Production deploys refuse demo login and require Entra ID sign-in (docs/ENTRA-ID.md).
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "azure-webapp = build, check and deploy to Azure App Service; artifact-only = build the zip only"
+        type: choice
+        options: [azure-webapp, artifact-only]
+        default: azure-webapp
+      tier:
+        description: "staging = test environment (demo roles on the login page by default; set the staging variable DEMO_LOGIN=false to hide them); production = go-live (demo login refused, Entra required)"
+        type: choice
+        options: [staging, production]
+        default: staging
+      strict_facts:
+        description: "Block deploy while any table claim is still unverified"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: make check
+      - if: ${{ inputs.strict_facts }}
+        run: make fact-check-strict
+      - run: make build
+      - run: make smoke
+      - name: Package (dist + locked production deps, so App Service runs no build)
+        run: |
+          mkdir -p release
+          cp -r dist db package.json bun.lock release/
+          (cd release && bun install --frozen-lockfile --production)
+          (cd release && zip -qry ../release.zip .)
+          ls -lh release.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: release.zip
+          retention-days: 30
+
+  azure-webapp:
+    if: ${{ inputs.target == 'azure-webapp' }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.tier }}
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    permissions:
+      contents: read
+      id-token: write # for Azure OIDC login (no long-lived secret)
+    env:
+      HAS_OIDC: ${{ secrets.AZURE_CLIENT_ID != '' }}
+      TIER: ${{ inputs.tier }}
+    steps:
+      - name: Go-live guard (production only)
+        if: ${{ inputs.tier == 'production' }}
+        env:
+          DEMO: ${{ vars.DEMO_LOGIN }}
+          TENANT: ${{ vars.ENTRA_TENANT_ID }}
+        run: |
+          [ "$DEMO" != "true" ] && [ "$DEMO" != "1" ] || {
+            echo "::error::DEMO_LOGIN is set on the production environment. Remove it (go-live checklist, docs/ENTRA-ID.md)."; exit 1; }
+          [ -n "$TENANT" ] || { echo "::error::Production needs Entra ID sign-in: set ENTRA_TENANT_ID and the other ENTRA_* variables."; exit 1; }
+          [ "$HAS_OIDC" = "true" ] || { echo "::error::Production deploys need Azure OIDC login so the workflow can set and verify sign-in settings."; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+      - name: Check deploy settings
+        env:
+          APP: ${{ vars.AZURE_WEBAPP_NAME }}
+          CID: ${{ secrets.AZURE_CLIENT_ID }}
+          PROFILE: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        run: |
+          [ -n "$APP" ] || { echo "Set variable AZURE_WEBAPP_NAME on the production environment."; exit 1; }
+          [ -n "$CID" ] || [ -n "$PROFILE" ] || { echo "Set AZURE_CLIENT_ID/AZURE_TENANT_ID/AZURE_SUBSCRIPTION_ID (OIDC, preferred) or AZURE_WEBAPP_PUBLISH_PROFILE."; exit 1; }
+      - name: Azure login (OIDC)
+        if: ${{ env.HAS_OIDC == 'true' }}
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      # Entra ID sign-in settings (docs/ENTRA-ID.md). Applied only when the production environment
+      # defines ENTRA_TENANT_ID. No secret value passes through GitHub: SESSION_SECRET and (if used)
+      # ENTRA_CLIENT_SECRET are Key Vault references the App Service resolves with its own identity.
+      - name: Apply Entra ID app settings
+        if: ${{ env.HAS_OIDC == 'true' && vars.ENTRA_TENANT_ID != '' }}
+        env:
+          APP: ${{ vars.AZURE_WEBAPP_NAME }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          ENTRA_TENANT_ID: ${{ vars.ENTRA_TENANT_ID }}
+          ENTRA_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
+          APP_URL: ${{ vars.APP_URL }}
+          ENTRA_FIC_MI_CLIENT_ID: ${{ vars.ENTRA_FIC_MANAGED_IDENTITY_CLIENT_ID }}
+          ENTRA_SECRET_KV_URI: ${{ vars.ENTRA_CLIENT_SECRET_KV_URI }}
+          SESSION_SECRET_KV_URI: ${{ vars.SESSION_SECRET_KV_URI }}
+          ENTRA_ROLE_MAP: ${{ vars.ENTRA_ROLE_MAP }}
+        run: |
+          set -euo pipefail
+          [ -n "$RG" ] || { echo "Set variable AZURE_RESOURCE_GROUP on the production environment."; exit 1; }
+          for v in ENTRA_CLIENT_ID APP_URL SESSION_SECRET_KV_URI; do
+            [ -n "${!v}" ] || { echo "Set variable $v on the production environment (see docs/ENTRA-ID.md)."; exit 1; }
+          done
+          [ -n "$ENTRA_FIC_MI_CLIENT_ID" ] || [ -n "$ENTRA_SECRET_KV_URI" ] || {
+            echo "Set ENTRA_FIC_MANAGED_IDENTITY_CLIENT_ID (preferred) or ENTRA_CLIENT_SECRET_KV_URI."; exit 1; }
+          settings=(
+            "ENTRA_TENANT_ID=$ENTRA_TENANT_ID"
+            "ENTRA_CLIENT_ID=$ENTRA_CLIENT_ID"
+            "APP_URL=$APP_URL"
+            "SESSION_SECRET=@Microsoft.KeyVault(SecretUri=$SESSION_SECRET_KV_URI)"
+          )
+          if [ -n "$ENTRA_FIC_MI_CLIENT_ID" ]; then
+            settings+=("ENTRA_FIC_MANAGED_IDENTITY_CLIENT_ID=$ENTRA_FIC_MI_CLIENT_ID")
+          else
+            settings+=("ENTRA_CLIENT_SECRET=@Microsoft.KeyVault(SecretUri=$ENTRA_SECRET_KV_URI)")
+          fi
+          [ -z "$ENTRA_ROLE_MAP" ] || settings+=("ENTRA_ROLE_MAP=$ENTRA_ROLE_MAP")
+          az webapp config appsettings set -g "$RG" -n "$APP" --settings "${settings[@]}" -o none
+          echo "Entra settings applied (values not echoed)."
+      - name: Apply tier settings (APP_ENV, demo login)
+        if: ${{ env.HAS_OIDC == 'true' }}
+        env:
+          APP: ${{ vars.AZURE_WEBAPP_NAME }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+          DEMO: ${{ vars.DEMO_LOGIN }}
+        run: |
+          set -euo pipefail
+          [ -n "$RG" ] || { echo "Set variable AZURE_RESOURCE_GROUP on the $TIER environment."; exit 1; }
+          az webapp config appsettings set -g "$RG" -n "$APP" --settings "APP_ENV=$TIER" "NODE_ENV=production" -o none
+          demo_lc="$(printf '%s' "$DEMO" | tr '[:upper:]' '[:lower:]')"
+          if [ "$TIER" = "staging" ] && [ "$demo_lc" != "false" ] && [ "$demo_lc" != "0" ] && [ "$demo_lc" != "off" ]; then
+            # Default for the hosted test environment: demo roles on the login page, no variable needed.
+            az webapp config appsettings set -g "$RG" -n "$APP" --settings "DEMO_LOGIN=true" -o none
+            echo "::warning::Demo login is ON for $APP (staging default). To hide the demo roles, set the staging environment variable DEMO_LOGIN=false and redeploy."
+          elif [ "$TIER" = "staging" ]; then
+            az webapp config appsettings set -g "$RG" -n "$APP" --settings "DEMO_LOGIN=false" -o none
+            echo "Demo login is OFF for $APP (staging variable DEMO_LOGIN=false)."
+          else
+            az webapp config appsettings delete -g "$RG" -n "$APP" --setting-names DEMO_LOGIN -o none || true
+          fi
+      - name: Check the App Service has database settings (OIDC only)
+        if: ${{ env.HAS_OIDC == 'true' }}
+        env:
+          APP: ${{ vars.AZURE_WEBAPP_NAME }}
+          RG: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          # Reads setting NAMES only; values are never printed. Without a database the app refuses
+          # to start in production, so stop here with a clear message instead.
+          if [ -z "$RG" ]; then echo "::warning::Variable AZURE_RESOURCE_GROUP not set: skipping the database settings check."; exit 0; fi
+          names="$(az webapp config appsettings list -n "$APP" -g "$RG" --query '[].name' -o tsv)"
+          if ! echo "$names" | grep -qx 'DATABASE_URL' && ! echo "$names" | grep -qx 'PGHOST'; then
+            echo "App Service $APP has neither DATABASE_URL nor PGHOST. Set the database settings first (docs/RUNBOOK.md 'Database')."
+            exit 1
+          fi
+          echo "$names" | grep -qx 'DB_MIGRATE_ON_START' \
+            || echo "::warning::DB_MIGRATE_ON_START is not set, so the app tries to migrate at start-up with its own login. Recommended: false, and migrate as the admin before deploying."
+          echo "Database settings present."
+      - name: Deploy to Azure App Service
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_CLIENT_ID == '' && secrets.AZURE_WEBAPP_PUBLISH_PROFILE || '' }}
+          package: release.zip
+      - name: Post-deploy health check (app + PostgreSQL schema)
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          # The app refuses to start when the database schema is older than this build's newest
+          # migration, so passing here also means the schema is current.
+          expected="$(unzip -Z1 release.zip | grep -E '^db/migrations/[0-9]+_[A-Za-z0-9_-]+\.sql$' | sort | tail -1 | sed 's#^db/migrations/##; s/\.sql$//')"
+          echo "Expecting PostgreSQL schema: $expected"
+          for i in $(seq 1 30); do
+            app="$(curl -sf "$URL/api/health" || true)"
+            db="$(curl -sf "$URL/api/health/storage" || true)"
+            if echo "$app" | grep -q '"status":"operational"' \
+              && echo "$db" | grep -q '"backend":"postgres"' \
+              && echo "$db" | grep -q "\"schema\":\"$expected\""; then
+              echo "Healthy: $URL (PostgreSQL schema $expected)"; exit 0
+            fi
+            sleep 10
+          done
+          echo "Health check failed at $URL"
+          echo "  /api/health:         ${app:-no answer}"
+          echo "  /api/health/storage: ${db:-no answer}"
+          echo "Not on postgres, or schema behind? See docs/RUNBOOK.md 'Database'. App Service log stream shows the start-up error."
+          exit 1
+      - name: Post-deploy sign-in check
+        env:
+          URL: ${{ steps.deploy.outputs.webapp-url }}
+          WANT_ENTRA: ${{ vars.ENTRA_TENANT_ID != '' }}
+        run: |
+          cfg="$(curl -sf "$URL/api/v1/auth/config")"
+          mode="$(printf '%s' "$cfg" | sed -n 's/.*"authMode":"\([a-z]*\)".*/\1/p')"
+          env_="$(printf '%s' "$cfg" | sed -n 's/.*"appEnv":"\([a-z]*\)".*/\1/p')"
+          demo="$(printf '%s' "$cfg" | sed -n 's/.*"demoLoginActive":\(true\|false\).*/\1/p')"
+          echo "authMode=$mode appEnv=$env_ demoLoginActive=$demo"
+          [ "$env_" = "$TIER" ] || {
+            echo "::error::Server reports APP_ENV=$env_, expected $TIER. Publish-profile deploys cannot set app settings: add APP_ENV=$TIER once under App Service > Configuration (docs/RUNBOOK.md), or use Azure OIDC login."; exit 1; }
+          if [ "$TIER" = "production" ] && [ "$demo" != "false" ]; then
+            echo "::error::Demo login is active on production. Remove DEMO_LOGIN now."; exit 1
+          fi
+          if [ "$WANT_ENTRA" = "true" ] && [ "$mode" != "entra" ]; then
+            echo "::error::Entra sign-in is not active. Check the log stream for '[auth] Entra ID sign-in is NOT active'."; exit 1
+          fi
+          [ "$demo" = "true" ] && echo "::warning::Demo login is ON on $TIER." || true

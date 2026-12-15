@@ -1,0 +1,25 @@
+# Local PostgreSQL 16 for development and tests. Not used in Azure.
+#   make db-up      start it (data survives restarts in the pgdata volume)
+#   make db-reset   delete the volume and start empty
+# Passwords here are local throwaway defaults; override with PG_ADMIN_PASSWORD / PG_APP_PASSWORD.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ci_compass_admin
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:-localdev-admin}
+      POSTGRES_DB: ci_compass
+      APP_DB_PASSWORD: ${PG_APP_PASSWORD:-localdev-app}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/local-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ci_compass_admin -d ci_compass"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

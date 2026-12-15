@@ -1,0 +1,444 @@
+{
+  "_readme": "See docs/FACT-CHECK.md. status: verified (source required) | unverified | rejected.",
+  "tables": {
+    "alm_ai_system_digital_asset": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/community/cmdb-blog/understanding-the-ai-inventory-data-model-in-servicenow-product/ba-p/3546771 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "alm_asset": {
+      "status": "unverified"
+    },
+    "alm_consumable": {
+      "status": "unverified"
+    },
+    "alm_hardware": {
+      "status": "unverified"
+    },
+    "alm_license": {
+      "status": "unverified"
+    },
+    "ast_contract": {
+      "status": "unverified"
+    },
+    "cert_task": {
+      "status": "unverified"
+    },
+    "change_request": {
+      "status": "unverified"
+    },
+    "cmdb_ci": {
+      "status": "unverified"
+    },
+    "cmdb_ci_app_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_app_server_jboss": {
+      "status": "unverified"
+    },
+    "cmdb_ci_app_server_tomcat": {
+      "status": "unverified"
+    },
+    "cmdb_ci_appl": {
+      "status": "unverified"
+    },
+    "cmdb_ci_appl_ai_application": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/community/cmdb-forum/ai-application-and-ai-function-classes/m-p/3429524 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_azure_vm": {
+      "status": "unverified"
+    },
+    "cmdb_ci_business_app": {
+      "status": "unverified"
+    },
+    "cmdb_ci_business_capability": {
+      "status": "unverified"
+    },
+    "cmdb_ci_business_process": {
+      "status": "unverified"
+    },
+    "cmdb_ci_cloud_database": {
+      "status": "unverified"
+    },
+    "cmdb_ci_cloud_load_balancer": {
+      "status": "unverified"
+    },
+    "cmdb_ci_computer": {
+      "status": "unverified"
+    },
+    "cmdb_ci_connection_service_instance": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_data_service_instance": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_database": {
+      "status": "unverified"
+    },
+    "cmdb_ci_datacenter": {
+      "status": "unverified"
+    },
+    "cmdb_ci_db_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_db_mssql_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_db_mysql_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_db_ora_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_db_postgresql_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_docker_container": {
+      "status": "unverified"
+    },
+    "cmdb_ci_ec2_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_esx_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_facility_service_instance": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_function_ai": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/community/cmdb-forum/ai-application-and-ai-function-classes/m-p/3429524 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_gcp_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_hardware": {
+      "status": "unverified"
+    },
+    "cmdb_ci_information_object": {
+      "status": "unverified"
+    },
+    "cmdb_ci_ip_firewall": {
+      "status": "unverified"
+    },
+    "cmdb_ci_ip_router": {
+      "status": "unverified"
+    },
+    "cmdb_ci_ip_switch": {
+      "status": "unverified"
+    },
+    "cmdb_ci_kubernetes_cluster": {
+      "status": "unverified"
+    },
+    "cmdb_ci_lb": {
+      "status": "unverified"
+    },
+    "cmdb_ci_linux_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_netgear": {
+      "status": "unverified"
+    },
+    "cmdb_ci_network_service_instance": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_operational_process": {
+      "status": "rejected",
+      "note": "Not a ServiceNow table; real table is cmdb_ci_operational_process_service_instance (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md; renamed in PR 2)."
+    },
+    "cmdb_ci_operational_process_service_instance": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_outage": {
+      "status": "unverified"
+    },
+    "cmdb_ci_query_based_service": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_rack": {
+      "status": "unverified"
+    },
+    "cmdb_ci_sdlc_component": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/YCqfpX~MtvYIe3TI5PRIWA (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_service": {
+      "status": "unverified"
+    },
+    "cmdb_ci_service_auto": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_service_business": {
+      "status": "unverified"
+    },
+    "cmdb_ci_service_by_tags": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_service_calculated": {
+      "status": "unverified"
+    },
+    "cmdb_ci_service_discovered": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_service_technical": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_ci_spkg": {
+      "status": "unverified"
+    },
+    "cmdb_ci_storage_device": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef)"
+    },
+    "cmdb_ci_storage_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_storage_volume": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef)"
+    },
+    "cmdb_ci_vm_instance": {
+      "status": "unverified"
+    },
+    "cmdb_ci_web_server": {
+      "status": "unverified"
+    },
+    "cmdb_ci_win_server": {
+      "status": "unverified"
+    },
+    "cmdb_data_management_policy": {
+      "status": "unverified"
+    },
+    "cmdb_data_management_task": {
+      "status": "unverified"
+    },
+    "cmdb_datasource_precedence": {
+      "status": "unverified"
+    },
+    "cmdb_dup_task": {
+      "status": "rejected",
+      "note": "Not in sys_db_object on owner PDI, 2026-12-05. Real table: reconcile_duplicate_task."
+    },
+    "cmdb_group": {
+      "status": "unverified"
+    },
+    "cmdb_hardware_product_model": {
+      "status": "unverified"
+    },
+    "cmdb_health_result": {
+      "status": "unverified"
+    },
+    "cmdb_health_scorecard": {
+      "status": "unverified"
+    },
+    "cmdb_identifier": {
+      "status": "unverified"
+    },
+    "cmdb_identifier_entry": {
+      "status": "unverified"
+    },
+    "cmdb_m2m_business_process_ci": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/community/common-service-data-model-forum/the-out-of-the-box-table-cmdb-m2m-business-process-ci-has-write/m-p/2951421 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "cmdb_model": {
+      "status": "unverified"
+    },
+    "cmdb_reconciliation_definition": {
+      "status": "unverified"
+    },
+    "cmdb_rel_ci": {
+      "status": "unverified"
+    },
+    "cmdb_rel_type": {
+      "status": "unverified"
+    },
+    "cmdb_sam_sw_install": {
+      "status": "unverified"
+    },
+    "cmdb_service_product_model": {
+      "status": "unverified"
+    },
+    "cmdb_software_product_model": {
+      "status": "unverified"
+    },
+    "cmn_cost_center": {
+      "status": "unverified"
+    },
+    "cmn_department": {
+      "status": "unverified"
+    },
+    "cmn_location": {
+      "status": "unverified"
+    },
+    "contract_sla": {
+      "status": "unverified"
+    },
+    "core_company": {
+      "status": "unverified"
+    },
+    "discovery_status": {
+      "status": "unverified"
+    },
+    "dm_ai_system_digital_asset": {
+      "status": "rejected",
+      "note": "Not a ServiceNow table; real table is alm_ai_system_digital_asset (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md; renamed in PR 2)."
+    },
+    "dmn_demand": {
+      "status": "unverified"
+    },
+    "duplicate_audit_result": {
+      "status": "unverified"
+    },
+    "em_alert": {
+      "status": "unverified"
+    },
+    "em_event": {
+      "status": "unverified"
+    },
+    "fm_expense_line": {
+      "status": "unverified"
+    },
+    "incident": {
+      "status": "unverified"
+    },
+    "kb_knowledge": {
+      "status": "unverified"
+    },
+    "life_cycle_control": {
+      "status": "unverified"
+    },
+    "life_cycle_mapping": {
+      "status": "unverified"
+    },
+    "life_cycle_stage": {
+      "status": "unverified"
+    },
+    "life_cycle_stage_status": {
+      "status": "unverified"
+    },
+    "ml_solution": {
+      "status": "unverified"
+    },
+    "pm_project": {
+      "status": "unverified"
+    },
+    "problem": {
+      "status": "unverified"
+    },
+    "reconcile_duplicate_task": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef)"
+    },
+    "sc_cat_item": {
+      "status": "unverified"
+    },
+    "sc_catalog": {
+      "status": "unverified"
+    },
+    "service_commitment": {
+      "status": "unverified"
+    },
+    "service_offering": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zS6yb8e~gR8BPjeviYdV9g/t6w6O0jNKpKNIBSyO0AISg (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "service_portfolio": {
+      "status": "unverified"
+    },
+    "service_subscribe_company": {
+      "status": "unverified"
+    },
+    "service_subscribe_department": {
+      "status": "unverified"
+    },
+    "service_subscribe_location": {
+      "status": "unverified"
+    },
+    "service_subscribe_sys_user": {
+      "status": "unverified"
+    },
+    "service_subscribe_sys_user_grp": {
+      "status": "unverified"
+    },
+    "sn_align_core_planning_item": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zurich/it-business-management/scenario-planning-in-spw/components-installed-with-alignment-planner-workspace.html (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_align_core_product_idea": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef)"
+    },
+    "sn_getwell_csdm_score": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/community/cmdb-articles/cmdb-and-csdm-data-foundations-dashboard-associated-components/ta-p/3331197 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_getwell_metric": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/community/cmdb-articles/cmdb-and-csdm-data-foundations-dashboard-associated-components/ta-p/3331197 (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_gf_core_goal": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/docs/r/yokohama/it-business-management/goal-framework/components-installed-with-goal-framework.html (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_gf_goal": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/yokohama/it-business-management/goal-framework/components-installed-with-goal-framework.html (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_gf_goal_base": {
+      "status": "rejected",
+      "note": "Not a ServiceNow table; real table is sn_gf_core_goal (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md; renamed in PR 2)."
+    },
+    "sn_gf_goal_target": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/docs/r/yokohama/it-business-management/goal-framework/components-installed-with-goal-framework.html (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_gf_target": {
+      "status": "rejected",
+      "note": "Not a ServiceNow table; real table is sn_gf_goal_target (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md; renamed in PR 2)."
+    },
+    "sn_sbom_component": {
+      "status": "verified",
+      "source": "https://www.servicenow.com/docs/r/zwMwt0JEh8FTHmrqXNjCAw/TTDlgEgwnkXR70t3TpC3GA (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "sn_sbom_core": {
+      "status": "rejected",
+      "note": "Not a ServiceNow table; real table is sn_sbom_doc (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md; renamed in PR 2)."
+    },
+    "sn_sbom_doc": {
+      "status": "verified",
+      "source": "owner PDI sys_db_object, 2026-12-05 (docs/audit/FACT-AUDIT-2026-12-05.md section C, PR 2 commit 754beef); also https://www.servicenow.com/docs/r/zwMwt0JEh8FTHmrqXNjCAw/TTDlgEgwnkXR70t3TpC3GA (fact audit 2026-12-05, docs/audit/FACT-AUDIT-2026-12-05.md)"
+    },
+    "spm_service_portfolio": {
+      "status": "unverified"
+    },
+    "spm_taxonomy_node": {
+      "status": "unverified"
+    },
+    "svc_ci_assoc": {
+      "status": "unverified"
+    },
+    "sys_object_source": {
+      "status": "unverified"
+    },
+    "sys_user": {
+      "status": "unverified"
+    },
+    "sys_user_group": {
+      "status": "unverified"
+    }
+  }
+}

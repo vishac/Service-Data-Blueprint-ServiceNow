@@ -1,0 +1,40 @@
+name: ServiceNow Fluent GHES Build and Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'servicenow-plugin/**'
+  workflow_dispatch:
+
+jobs:
+  build-fluent-plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: servicenow-plugin
+    steps:
+      - name: Checkout GHES Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: servicenow-plugin/package.json
+
+      - name: Install Fluent SDK Dependencies
+        run: npm ci
+
+      - name: Typecheck Fluent Metadata and Client UI
+        run: npm run lint
+
+      - name: Build Scoped ServiceNow Package
+        run: npm run build
+
+      - name: Upload Deployable Package Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-compass-servicenow-fluent-package
+          path: servicenow-plugin/dist/**

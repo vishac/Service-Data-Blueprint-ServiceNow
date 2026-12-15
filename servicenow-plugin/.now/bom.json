@@ -1,0 +1,33 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "4.15.0",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "ci-compass-servicenow-plugin",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/ci-compass-servicenow-plugin@1.0.0?sys_scope_id=8fe9b2db53055f944249f301a0490ea3",
+      "description": "Native ServiceNow Fluent scoped application for CI Compass Service Data Blueprint, exact CMDB audits and defensible ROI",
+      "purl": "pkg:servicenow/ci-compass-servicenow-plugin@1.0.0?sys_scope_id=8fe9b2db53055f944249f301a0490ea3"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/ci-compass-servicenow-plugin@1.0.0?sys_scope_id=8fe9b2db53055f944249f301a0490ea3"
+    }
+  ]
+}

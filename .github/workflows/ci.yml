@@ -1,0 +1,67 @@
+name: CI
+
+# Runs on every push and pull request. Read-only: no secrets, no deploy, no calls to ServiceNow or Gemini.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Secrets, types, facts, data, build, smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Throwaway database inside the CI job only; not a secret, never reachable from outside.
+      PG_CI_PASSWORD: ci-throwaway
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci_compass_admin
+          POSTGRES_PASSWORD: ci-throwaway
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci_compass_admin" --health-interval 2s --health-timeout 3s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+      - name: Install (locked)
+        run: bun install --frozen-lockfile
+      - name: Secret scan
+        run: make secrets
+      - name: Type check
+        run: make typecheck
+      - name: Fact-check gate
+        run: make fact-check
+      - name: Validate reference data
+        run: make validate-data
+      - name: Build
+        run: make build
+      - name: Smoke test (offline)
+        run: make smoke
+      - name: Unit, API and PostgreSQL tests (RLS, cross-tenant, import, restart)
+        env:
+          TEST_PG_ADMIN_URL: postgres://ci_compass_admin:${{ env.PG_CI_PASSWORD }}@127.0.0.1:5432/postgres?sslmode=disable
+        run: |
+          if node -e "process.exit(require('./package.json').scripts?.test ? 0 : 1)"; then npm test; else echo "no npm test script yet"; fi
+      - name: Fact-check status (unverified claims, informational)
+        if: always()
+        run: VERBOSE=1 npx --no-install tsx scripts/fact-check.ts --strict >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
